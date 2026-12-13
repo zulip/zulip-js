@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zulip-JS Browser Tests</title>
+    <link rel="stylesheet" href="../../node_modules/mocha/mocha.css" />
+  </head>
+  <body>
+    <div id="mocha"></div>
+    <script src="../../node_modules/mocha/mocha.js"></script>
+    <script>
+      mocha.setup('bdd');
+    </script>
+    <script src="./bundle.js"></script>
+    <script>
+      window.mochaResult = {
+        done: false,
+        passes: 0,
+        failures: 0,
+        errors: [],
+      };
+      const runner = mocha.run();
+      runner.on('fail', (test, err) => {
+        window.mochaResult.errors.push({
+          title: test.fullTitle(),
+          error: err.message,
+        });
+      });
+      runner.on('end', () => {
+        window.mochaResult.done = true;
+        window.mochaResult.passes = runner.stats.passes;
+        window.mochaResult.failures = runner.stats.failures;
+      });
+    </script>
+  </body>
+</html>

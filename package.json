@@ -18,12 +18,14 @@
     "@babel/plugin-transform-runtime": "^7.25.7",
     "@babel/preset-env": "^7.25.8",
     "chai": "^4.5.0",
+    "esbuild": "^0.28.2",
     "eslint": "^8.57.1",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "mocha": "^10.7.3",
+    "playwright": "^1.66.0",
     "prettier": "^3.3.3",
     "sinon": "^19.0.2"
   },
@@ -32,7 +34,8 @@
     "prepare": "npm run build",
     "lint": "eslint . && prettier --loglevel=warn --check .",
     "lint:fix": "eslint --fix . && prettier --loglevel=warn --write .",
-    "test": "npm run lint && npm run build && mocha test/*",
+    "test": "npm run lint && npm run build && mocha test/index.js \"test/resources/*.js\"",
+    "test:browser": "npm run build && node test/browser/run.js",
     "call": "node examples/interactive_call_endpoint.js"
   },
   "repository": {

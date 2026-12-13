@@ -56,4 +56,45 @@ describe('Index', () => {
       'success',
     );
   });
+
+  describe('Basic Authentication encoding', () => {
+    const cases = [
+      {
+        name: 'ordinary ASCII credentials',
+        username: 'user@example.com',
+        apiKey: 'secret123',
+        expected: 'Basic dXNlckBleGFtcGxlLmNvbTpzZWNyZXQxMjM=',
+      },
+      {
+        name: 'non-ASCII UTF-8 credentials',
+        username: 'üser@example.com',
+        apiKey: 'päss🔑',
+        expected: 'Basic w7xzZXJAZXhhbXBsZS5jb206cMOkc3Pwn5SR',
+      },
+      {
+        name: 'empty username',
+        username: '',
+        apiKey: 'key',
+        expected: 'Basic OmtleQ==',
+      },
+    ];
+
+    cases.forEach(({ name, username, apiKey, expected }) => {
+      it(`should encode ${name}`, async () => {
+        const validator = (url, options) => {
+          options.headers.Authorization.should.equal(expected);
+        };
+        const z = await lib({
+          ...common.config,
+          username,
+          apiKey,
+        });
+        common.stubNetwork(validator, output);
+        (await z.callEndpoint('/testurl', 'GET', params)).should.have.property(
+          'result',
+          'success',
+        );
+      });
+    });
+  });
 });

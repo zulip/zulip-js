@@ -1,0 +1,12 @@
+require('../index');
+require('../resources/accounts');
+require('../resources/emojis');
+require('../resources/events');
+require('../resources/filters');
+require('../resources/messages');
+require('../resources/queues');
+require('../resources/reactions');
+require('../resources/server');
+require('../resources/streams');
+require('../resources/typing');
+require('../resources/users');

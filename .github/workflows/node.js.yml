@@ -26,3 +26,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Install Playwright Chromium
+        if: matrix.node-version == 22
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        if: matrix.node-version == 22
+        run: npm run test:browser
