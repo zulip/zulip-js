@@ -1,10 +1,17 @@
 const helper = require('./helper');
 
+function encodeBase64(str) {
+  if (typeof Buffer !== 'undefined') {
+    return Buffer.from(str, 'utf8').toString('base64');
+  }
+  const bytes = new TextEncoder().encode(str);
+  const binary = Array.from(bytes, (b) => String.fromCharCode(b)).join('');
+  return btoa(binary);
+}
+
 async function api(baseUrl, config, method, params) {
   const url = new URL(baseUrl);
-  const auth = Buffer.from(`${config.username}:${config.apiKey}`).toString(
-    'base64',
-  );
+  const auth = encodeBase64(`${config.username}:${config.apiKey}`);
   const authHeader = `Basic ${auth}`;
   const options = { method, headers: { Authorization: authHeader } };
   if (method === 'POST') {
