@@ -9,6 +9,7 @@ const messages = require('./resources/messages');
 const queues = require('./resources/queues');
 const events = require('./resources/events');
 const users = require('./resources/users');
+const userGroups = require('./resources/user_groups');
 const emojis = require('./resources/emojis');
 const typing = require('./resources/typing');
 const reactions = require('./resources/reactions');
@@ -38,6 +39,7 @@ function resources(config) {
     queues: queues(config),
     events: events(config),
     users: users(config),
+    userGroups: userGroups(config),
     emojis: emojis(config),
     typing: typing(config),
     reactions: reactions(config),

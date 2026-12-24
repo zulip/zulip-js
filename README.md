@@ -122,6 +122,7 @@ await zulip.callEndpoint('/messages', 'POST', params);
 | `zulip.streams.topics.retrieve()` | GET `/users/me/<stream_id>/topics` | retrieves all the topics in a specific stream. |
 | `zulip.typing.send()` | POST `/typing` | can be used to send a typing notification. The parameters required are `to` (either a username or a list of usernames) and `op` (either `start` or `stop`). |
 | `zulip.users.retrieve()` | GET `/users` | retrieves all users for this realm. |
+| `zulip.userGroups.retrieve()` | GET `/user_groups` | retrieves user groups in the organization. Accepts an optional `include_deactivated_groups` boolean (default: `false`). This endpoint is not available to guest users; bot access requires Zulip 12.0 (feature level 496) or later. See the [API documentation](https://zulip.com/api/get-user-groups). |
 | `zulip.users.me.pointer.retrieve()` | GET `/users/me/pointer` | retrieves a pointer for a user. The pointer is the id of the last message the user read. This can then be used as an anchor message id for subsequent API calls. |
 | `zulip.users.me.getProfile()` | GET `/users/me` | retrieves the profile of the user/bot. |
 | `zulip.users.me.subscriptions()` | POST `/users/me/subscriptions` | subscribes a user to a stream/streams. |
