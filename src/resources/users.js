@@ -36,6 +36,10 @@ function users(config) {
         },
       },
       alertWords: {
+        add: (params) => {
+          const url = `${config.apiURL}/users/me/alert_words`;
+          return api(url, config, 'POST', params);
+        },
         retrieve: (params) => {
           const url = `${config.apiURL}/users/me/alert_words`;
           return api(url, config, 'GET', params);

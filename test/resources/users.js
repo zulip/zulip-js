@@ -186,4 +186,23 @@ describe('Users', () => {
     const data = await users(common.config).me.alertWords.retrieve();
     data.should.have.property('result', 'success');
   });
+
+  it('should add alert words', async () => {
+    const params = { alert_words: ['Django', 'open source'] };
+    const validator = (url, options) => {
+      url.should.equal(`${common.config.apiURL}/users/me/alert_words`);
+      options.method.should.equal('POST');
+      options.body.data.should.deep.equal({
+        alert_words: JSON.stringify(params.alert_words),
+      });
+    };
+    const output = {
+      result: 'success',
+      msg: '',
+      alert_words: ['Python', 'Django', 'open source'],
+    };
+    common.stubNetwork(validator, output);
+    const data = await users(common.config).me.alertWords.add(params);
+    data.should.deep.equal(output);
+  });
 });
