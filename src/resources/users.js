@@ -40,6 +40,12 @@ function users(config) {
           const url = `${config.apiURL}/users/me/alert_words`;
           return api(url, config, 'GET', params);
         },
+        remove: (params) => {
+          const url = `${config.apiURL}/users/me/alert_words`;
+          return api(url, config, 'DELETE', {
+            alert_words: JSON.stringify(params.alert_words),
+          });
+        },
       },
     },
   };
