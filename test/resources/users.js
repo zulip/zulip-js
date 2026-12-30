@@ -172,6 +172,27 @@ describe('Users', () => {
     data.should.have.property('result', 'success');
   });
 
+  it('should remove alert words without splitting phrases or commas', async () => {
+    const params = { alert_words: ['open source', 'one,two', 'C++ & JS'] };
+    const output = { result: 'success', msg: '', alert_words: ['Python'] };
+    common.stubNetwork((url, options) => {
+      const request = new URL(url);
+      request.pathname.should.equal('/api/v1/users/me/alert_words');
+      options.method.should.equal('DELETE');
+      options.should.not.have.property('body');
+      request.searchParams
+        .getAll('alert_words')
+        .should.deep.equal(['["open source","one,two","C++ & JS"]']);
+    }, output);
+    const data = await users(common.config).me.alertWords.remove(params);
+    data.should.deep.equal(output);
+    params.alert_words.should.deep.equal([
+      'open source',
+      'one,two',
+      'C++ & JS',
+    ]);
+  });
+
   it('should fetch users alert words', async () => {
     const validator = (url, options) => {
       url.should.equal(`${common.config.apiURL}/users/me/alert_words`);
