@@ -146,6 +146,43 @@ describe('Users', () => {
     data.should.have.property('result', 'success');
   });
 
+  it('should update subscription properties', async () => {
+    const params = {
+      subscription_data: [
+        { stream_id: 1, property: 'is_muted', value: true },
+        { stream_id: 2, property: 'color', value: '#e79ab5' },
+        { stream_id: 3, property: 'pin_to_top', value: false },
+        { stream_id: 4, property: 'web_left_sidebar_topics_order', value: 1 },
+      ],
+    };
+    const validator = (url, options) => {
+      url.should.equal(
+        `${common.config.apiURL}/users/me/subscriptions/properties`,
+      );
+      options.method.should.be.equal('POST');
+      options.should.have.property('body');
+      Object.keys(options.body.data).length.should.equal(1);
+      options.body.data.subscription_data.should.be.a('string');
+      const subscriptionData = JSON.parse(options.body.data.subscription_data);
+      subscriptionData.should.deep.equal(params.subscription_data);
+      subscriptionData.should.have.lengthOf(4);
+      subscriptionData[0].value.should.be.a('boolean');
+      subscriptionData[1].value.should.be.a('string');
+      subscriptionData[2].value.should.be.a('boolean');
+      subscriptionData[3].value.should.be.a('number');
+    };
+    const output = {
+      msg: '',
+      result: 'success',
+    };
+    common.stubNetwork(validator, output);
+    const data = await users(common.config).me.subscriptions.updateProperties(
+      params,
+    );
+    data.should.deep.equal(output);
+    data.should.have.property('result', 'success');
+  });
+
   it('should create a new user', async () => {
     const params = {
       email: 'newbie@zulip.com',
