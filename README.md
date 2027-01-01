@@ -128,9 +128,29 @@ await zulip.callEndpoint('/messages', 'POST', params);
 | `zulip.users.create()` | POST `/users` | create a new user. |
 | `zulip.users.me.alertWords.retrieve()` | GET `/users/me/alert_words` | get array of a user's alert words. |
 | `zulip.users.me.subscriptions.remove()` | DELETE `/users/me/subscriptions` | remove subscriptions. |
+| `zulip.users.me.subscriptions.updateProperties()` | POST `/users/me/subscriptions/properties` | updates the properties of a user's subscriptions, such as `is_muted`, `pin_to_top`, `color` and `desktop_notifications`. Accepts a params object with `subscription_data`, a list of objects each containing `stream_id`, `property` and `value`. |
 | `zulip.users.me.pointer.update()` | POST `users/me/pointer` | updates the pointer for the user, for moving the home view. Accepts a message id. This has the side effect of marking some messages as read. Will not return success if the message id is invalid. Will always succeed if the id is less than the current value of the pointer (the id of the last message read). |
 | `zulip.server.settings()` | GET `/server_settings` | returns a dictionary of server settings. |
 | `zulip.filters.retrieve()` | GET `realm/filters` | return a list of filters in a realm |
+
+### Updating subscription properties
+
+Multiple subscription updates can be sent in a single request by passing a `subscription_data` list, where each entry has the `stream_id`, the `property` to change and its new `value`:
+
+```js
+(async () => {
+  const params = {
+    subscription_data: [
+      { stream_id: 1, property: 'is_muted', value: true },
+      { stream_id: 2, property: 'color', value: '#e79ab5' },
+      { stream_id: 4, property: 'web_left_sidebar_topics_order', value: 1 },
+    ],
+  };
+
+  const result = await zulip.users.me.subscriptions.updateProperties(params);
+  console.log(result);
+})();
+```
 
 # Testing
 
