@@ -28,6 +28,17 @@ function streams(config) {
         return api(url, config, 'GET');
       },
     },
+    update: (initialParams) => {
+      const params = { ...initialParams };
+      delete params.stream_id;
+      Object.keys(params).forEach((key) => {
+        if (typeof params[key] === 'object' && params[key] !== null) {
+          params[key] = JSON.stringify(params[key]);
+        }
+      });
+      const url = `${config.apiURL}/streams/${initialParams.stream_id}`;
+      return api(url, config, 'PATCH', params);
+    },
     deleteById: (params) => {
       const url = `${config.apiURL}/streams/${params.stream_id}`;
       return api(url, config, 'DELETE', params);

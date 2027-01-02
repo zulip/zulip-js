@@ -17,4 +17,13 @@ const config = {
 
   // Get all the topics in the stream with ID 15
   console.log(await z.streams.topics.retrieve({ stream_id: 15 }));
+
+  // Update stream properties for the stream with ID 15
+  console.log(
+    await z.streams.update({
+      stream_id: 15,
+      description: 'Updated description',
+      new_name: 'New stream name',
+    }),
+  );
 })();

@@ -181,4 +181,66 @@ describe('Streams', () => {
     const data = await streams(common.config).deleteById(params);
     data.should.have.property('result', 'success');
   });
+
+  it('should update stream by stream id', async () => {
+    const params = {
+      stream_id: 1,
+      description: 'Updated stream description',
+      new_name: 'Renamed Stream',
+      is_private: true,
+    };
+    const validator = (url, options) => {
+      const request = new URL(url);
+      request.pathname.should.equal('/api/v1/streams/1');
+      options.should.not.have.property('body');
+      options.method.should.be.equal('PATCH');
+      request.searchParams.has('stream_id').should.equal(false);
+      [...request.searchParams].should.have.deep.members([
+        ['description', params.description],
+        ['new_name', params.new_name],
+        ['is_private', 'true'],
+      ]);
+    };
+    const output = {
+      msg: '',
+      result: 'success',
+    };
+    common.stubNetwork(validator, output);
+    const data = await streams(common.config).update(params);
+    data.should.have.property('result', 'success');
+    params.should.deep.equal({
+      stream_id: 1,
+      description: 'Updated stream description',
+      new_name: 'Renamed Stream',
+      is_private: true,
+    });
+  });
+
+  it('should serialize object parameters when updating a stream', async () => {
+    const params = {
+      stream_id: 2,
+      can_send_message_group: {
+        new: { direct_members: [10], direct_subgroups: [11] },
+        old: 15,
+      },
+      folder_id: null,
+    };
+    const validator = (url, options) => {
+      const request = new URL(url);
+      request.pathname.should.equal('/api/v1/streams/2');
+      options.method.should.equal('PATCH');
+      options.should.not.have.property('body');
+      request.searchParams.has('stream_id').should.equal(false);
+      const rawGroup = request.searchParams.get('can_send_message_group');
+      JSON.parse(rawGroup).should.deep.equal(params.can_send_message_group);
+      request.searchParams.get('folder_id').should.equal('null');
+    };
+    const output = {
+      msg: '',
+      result: 'success',
+    };
+    common.stubNetwork(validator, output);
+    const data = await streams(common.config).update(params);
+    data.should.have.property('result', 'success');
+  });
 });
